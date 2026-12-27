@@ -99,7 +99,11 @@ Create PostgreSQL 18 with its persistent volume and no public TCP proxy. The dat
 
 For the first deployment only, run `bun scripts/initialize-demo.ts` as the scheduler service's command before starting either normal backend process. Supply `CONFIRM_DEMO_DATABASE_INIT=manuscript-tea-demo`, the `demo` environment, the owner connection in `DATABASE_BOOTSTRAP_URL`, a random 64-character hexadecimal `DATABASE_RUNTIME_PASSWORD`, and initial `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD`. Its ordinary `DATABASE_URL` must use that runtime login and the same database. The script creates the runtime login, uses the existing database deployment procedure, and imports the tracked catalog through the existing catalog service. Tea stock is 1000 grams per tea and event participation is $20. Existing matching records remain unchanged on retries.
 
-Remove bootstrap URL, confirmation, runtime password input, and administrator seed variables after success. Keep the runtime connection password in the normal connection configuration. Change the scheduler command before redeploying it. Only then start API and normal scheduler. Initialization does not import local users or requests. Telegram remains unconfigured until the owner selects a separate demo bot and chat. Requests are saved; their Telegram notifications remain pending.
+Clear or remove the bootstrap URL, confirmation, runtime password input, and administrator seed variables after success. Keep the runtime connection password in the normal connection configuration. Change the scheduler command before redeploying it. Only then start API and normal scheduler. Initialization does not import local users or requests. Telegram remains unconfigured until the owner selects a separate demo bot and chat. Requests are saved; their Telegram notifications remain pending.
+
+The first live release is commit `60427bb1c2a04bd58f13506ecea7227ab61f4b0c`. Both Railway sources are pinned to this revision. Later documentation commits do not change running code. The entry point is https://manuscript-tea-demo.manuscript-tea-demo.workers.dev and administrative sign-in is `/app/login`. Both Swagger viewers remain at `/docs/client` and `/docs/admin`.
+
+The initial operator login is saved locally in the ignored `.tools/demo-master.txt`. Never publish this file or reuse its password in another environment. Keep the current Railway scheduler start command as `bun run start:scheduler`; its bootstrap settings have been cleared. The initial local catalog and private configuration remain unchanged.
 
 ### Stop and start
 

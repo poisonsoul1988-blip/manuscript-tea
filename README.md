@@ -13,6 +13,8 @@
 
 Для оформления заявки нужен клиентский аккаунт. Заказ списывает чай после отправки администратору. Бронь и участие сразу занимают время или места. Отмена освобождает соответствующий ресурс. Онлайн-оплата не реализована. Нативного мобильного приложения нет; сайт рассчитан на личные устройства.
 
+Демо: https://manuscript-tea-demo.manuscript-tea-demo.workers.dev. Оно использует отдельные демонстрационные данные. Бесплатные серверы могут спать или останавливаться при исчерпании лимита. Уведомления Telegram в демо пока не подключены.
+
 ## Architecture
 
 The project uses Bun, Hono, Prisma 7, PostgreSQL 18, React Router, React, Zod, and shared Base UI primitives. Public page shells are generated at build time. Catalog records load from the API. Account and administrative pages render in the browser. Shared contracts define request validation and response types.
