@@ -1,0 +1,1 @@
+export { createAdministrationModule } from './routes'

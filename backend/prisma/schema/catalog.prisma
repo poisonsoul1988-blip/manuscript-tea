@@ -1,0 +1,51 @@
+enum CatalogKind {
+  tea
+  space
+  event
+}
+
+model CatalogItem {
+  id                 String      @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  kind               CatalogKind
+  name               String
+  description        String
+  photoId            String?     @db.Uuid
+  photo              CatalogPhoto? @relation(fields: [photoId], references: [id])
+  published          Boolean     @default(false)
+  pricePerGram       Decimal?    @db.Decimal(12, 4)
+  quantityGrams      Int?
+  pricePerHour       Decimal?    @db.Decimal(12, 4)
+  pricePerDay        Decimal?    @db.Decimal(12, 4)
+  participationPrice Decimal?    @db.Decimal(12, 4)
+  startsAt           DateTime?   @db.Timestamptz(3)
+  capacity           Int?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  favorites          Favorite[]
+  requests           CustomerRequest[]
+  orderLines         OrderLine[]
+
+  @@index([kind, published, startsAt])
+  @@map("catalog_items")
+}
+
+model CatalogPhoto {
+  id        String        @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  key       String        @unique
+  byteSize  Int
+  createdAt DateTime      @default(now())
+  items     CatalogItem[]
+
+  @@map("catalog_photos")
+}
+
+model Favorite {
+  userId String @db.Uuid
+  teaId  String @db.Uuid
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tea    CatalogItem @relation(fields: [teaId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, teaId])
+  @@map("favorites")
+}

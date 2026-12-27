@@ -1,0 +1,25 @@
+.request-page { padding: 1.5rem; min-height: 100vh; background: var(--background); }
+.request-form,.request-delivery { display: grid; gap: .75rem; min-width: 0; }
+.request-form h2 { font-size: 1.6rem; padding-right: 1rem; }
+.request-form label { font-size: .85rem; }
+.request-hint { color: var(--muted-foreground); font-size: .8rem; line-height: 1.6; }
+.request-total { font-size: 1.2rem; margin-block: .5rem; }
+.request-check { display: flex; align-items: center; gap: .6rem; }
+.request-check input { accent-color: var(--primary); width: 1.1rem; height: 1.1rem; }
+.request-buttons,.request-time { display: flex; gap: .75rem; flex-wrap: wrap; }
+.request-buttons button { flex: 1; min-height: 2.75rem; }
+.request-time label { display: grid; gap: .4rem; flex: 1; }
+.request-form select,.request-filters input { padding: .6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); color: var(--foreground); min-width: 0; width: 100%; }
+.request-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.request-card { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); display: grid; gap: .8rem; overflow-wrap: anywhere; }
+.request-card header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.request-card h2 { font-size: 1.1rem; font-weight: 500; }
+.request-card ul { padding-left: 1.2rem; list-style: disc; }
+.request-status { font-size: .8rem; color: var(--primary); }
+.request-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.request-dialog { max-height: 90dvh; overflow-y: auto; }
+.request-filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+.request-filters label { flex: 1; min-width: 12rem; display: grid; gap: .4rem; font-size: .8rem; }
+.request-order-line { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 2rem; gap: .5rem; align-items: end; }
+.request-order-line label { display: grid; gap: .4rem; }
+@media(max-width: 480px) { .request-card { padding: 1rem; } .request-order-line { grid-template-columns: minmax(0, 1fr) 5rem 2rem; } }

@@ -1,0 +1,50 @@
+enum RequestStatus {
+  draft
+  processing
+  confirmed
+  completed
+  cancelled
+}
+
+model CustomerRequest {
+  id                String        @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  submissionId      String?       @unique @db.Uuid
+  userId            String        @db.Uuid
+  user              User          @relation(fields: [userId], references: [id])
+  kind              CatalogKind
+  status            RequestStatus @default(processing)
+  itemId            String?       @db.Uuid
+  item              CatalogItem?  @relation(fields: [itemId], references: [id])
+  name              String        @default("")
+  startsAt          DateTime?     @db.Timestamptz(3)
+  endsAt            DateTime?     @db.Timestamptz(3)
+  allDay            Boolean       @default(false)
+  participants      Int?
+  pickup            Boolean       @default(false)
+  address           String        @default("")
+  unitPrice         Decimal?      @db.Decimal(16, 4)
+  total             Decimal       @default(0) @db.Decimal(20, 4)
+  notificationState String        @default("none")
+  revision          Int           @default(0)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  lines             OrderLine[]
+
+  @@index([userId, kind, createdAt])
+  @@index([itemId, status, startsAt, endsAt])
+  @@index([kind, status, createdAt])
+  @@map("customer_requests")
+}
+
+model OrderLine {
+  requestId String          @db.Uuid
+  request   CustomerRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  teaId     String          @db.Uuid
+  tea       CatalogItem     @relation(fields: [teaId], references: [id])
+  name      String
+  grams     Int
+  unitPrice Decimal         @db.Decimal(12, 4)
+
+  @@id([requestId, teaId])
+  @@map("order_lines")
+}

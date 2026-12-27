@@ -1,0 +1,4 @@
+Tool: image_gen (built-in image editor).
+Edit target: the owner-provided gaiwan image.
+
+Edit target: the attached gaiwan tea logo. Preserve the exact existing composition: gaiwan cup, lid, steam, tea branch, brushed open circular arc, and the red seal with its original white Chinese character. Remove the entire cream paper background and all paper texture to genuine transparent alpha. Recolor only all brown/dark ink of cup, lid, steam, branch, and circle to deep forest green #064b38. Preserve the red seal and white character unchanged. Keep original hand brushed silhouettes and brush texture within green strokes. No new text, no extra objects, no redesign, no shadows, no mockup. Output a clean transparent production logo, closely cropped with a small even clear margin.

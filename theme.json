@@ -1,0 +1,18 @@
+{
+  "webapp": {
+    "brand": "#064b38",
+    "radius": 0.4,
+    "font": {
+      "family": "'Inter Variable', Arial, sans-serif",
+      "package": "@fontsource-variable/inter"
+    }
+  },
+  "website": {
+    "brand": "#064b38",
+    "radius": 0.4,
+    "font": {
+      "family": "'Inter Variable', Arial, sans-serif",
+      "package": "@fontsource-variable/inter"
+    }
+  }
+}

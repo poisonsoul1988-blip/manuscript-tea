@@ -1,0 +1,23 @@
+import { useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { Menu, ArrowUpRight } from 'lucide-react'
+import { AuthDialog, useAuth, BrandMark } from '@manuscript/browser'
+import { toast } from 'sonner'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+import type { TerminalContext } from './context'
+
+export function TerminalShell() {
+  const auth = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null)
+  async function logout() { try { await auth.logout(); toast.success('Вы вышли из аккаунта') } catch { toast.error('Не удалось выйти. Попробуйте ещё раз') } }
+  return <div data-testid="site-tea-site" className="tea-site"><header data-testid="site-site-header" className="site-header"><Link data-testid="site-brand" to="/" className="brand" aria-label="Манускрипт чая — главная"><span data-testid="site-brand-symbol" className="brand-symbol"><BrandMark /></span><span data-testid="site-span">Манускрипт<span data-testid="site-span-2">чая</span></span></Link><nav data-testid="site-desktop-nav" className="desktop-nav" aria-label="Основная навигация"><NavLink data-testid="site-nav-collection" to="/collection">Коллекция</NavLink><NavLink data-testid="site-nav-spaces" to="/spaces">Пространства</NavLink><NavLink data-testid="site-nav-events" to="/events">Мероприятия</NavLink></nav><div data-testid="site-header-account" className="header-account">{auth.user && <span data-testid="site-header-nickname" className="header-nickname">{auth.user.nickname}</span>}<DropdownMenu><DropdownMenuTrigger data-testid="site-menu-trigger" render={<button data-testid="site-menu-trigger" className="menu-toggle" type="button" aria-label="Открыть меню" />}><Menu strokeWidth={1.4} size={25} /></DropdownMenuTrigger><DropdownMenuContent data-testid="site-menu-content" align="end" className="tea-menu">{auth.isBootstrapping ? <p data-testid="site-menu-note" className="menu-note">Восстанавливаем сессию…</p> : auth.user ? <><p data-testid="site-menu-note-2" className="menu-note">{auth.user.nickname}</p><DropdownMenuSeparator data-testid="site-dropdown-menu-separator" /><DropdownMenuItem data-testid="site-menu-favorites" render={<a data-testid="site-menu-favorites" href="/app/account/favorites" />}>Избранное</DropdownMenuItem><DropdownMenuItem data-testid="site-menu-orders" render={<a data-testid="site-menu-orders" href="/app/account/orders" />}>Заказы</DropdownMenuItem><DropdownMenuItem data-testid="site-menu-bookings" render={<a data-testid="site-menu-bookings" href="/app/account/bookings" />}>Бронь</DropdownMenuItem><DropdownMenuItem data-testid="site-menu-events" render={<a data-testid="site-menu-events" href="/app/account/events" />}>Мероприятия</DropdownMenuItem><DropdownMenuItem data-testid="site-menu-password" render={<a data-testid="site-menu-password" href="/app/account/password" />}>Сменить пароль</DropdownMenuItem><DropdownMenuSeparator data-testid="site-dropdown-menu-separator-2" /><DropdownMenuItem data-testid="site-menu-logout" onClick={() => void logout()}>Выйти</DropdownMenuItem></> : <><DropdownMenuItem data-testid="site-menu-register" onClick={() => setAuthMode('register')}>Зарегистрироваться</DropdownMenuItem><DropdownMenuItem data-testid="site-menu-login" onClick={() => setAuthMode('login')}>Авторизоваться</DropdownMenuItem></>}</DropdownMenuContent></DropdownMenu></div></header>
+    {auth.sessionError && <div data-testid="site-session-error" className="session-notice" role="status">Не удалось проверить сессию. <button data-testid="site-retry" onClick={() => void auth.retrySession()}>Повторить</button></div>}
+    <Outlet context={{ openAuth: setAuthMode } satisfies TerminalContext} />
+    <footer data-testid="site-site-footer" className="site-footer"><div data-testid="site-footer-top" className="footer-top"><span data-testid="site-eyebrow" className="eyebrow">Истории, которые хочется заварить</span><p data-testid="site-p">Хорошему чаю<br />нужно только ваше время.</p><Link data-testid="site-round-link" to="/collection" className="round-link" aria-label="Открыть коллекцию"><ArrowUpRight size={28} strokeWidth={1.2} /></Link></div><div data-testid="site-footer-bottom" className="footer-bottom"><Link data-testid="site-footer-brand" to="/" className="footer-brand">Манускрипт чая</Link><span data-testid="site-span-3">Чай. Пространство. Присутствие.</span></div></footer>
+    <AuthDialog mode={authMode} onChange={setAuthMode} onSuccess={() => { if (location.pathname !== '/') navigate('/') }} />
+  </div>
+}
+
