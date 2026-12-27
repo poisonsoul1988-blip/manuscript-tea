@@ -12,6 +12,7 @@
   },
   "include": [
     "src/**/*.ts",
+    "scripts/initialize-demo.ts",
     "prisma.config.ts"
   ]
 }

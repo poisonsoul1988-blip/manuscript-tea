@@ -21,6 +21,8 @@ Client and administrative sessions are independent. Refresh tokens stay in HttpO
 
 See [the product plan](PLAN.md), [backend setup](backend/README.md), [public terminal](website/README.md), and [private workspace](webapp/README.md) for details.
 
+For the Railway and Cloudflare demo, see [cloud setup, limits, and stop/start procedures](docs/DEPLOYMENT.md#free-cloud-demo). The demo uses separate credentials and data. Local configuration is never uploaded.
+
 ## Set up your own local instance
 
 Install these tools before you start:

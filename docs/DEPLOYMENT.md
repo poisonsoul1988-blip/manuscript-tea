@@ -77,4 +77,34 @@ Configure HTTPS, domains, trusted ingress headers, API CORS origins, and secure 
 
 Provide PostgreSQL 18 or later, private S3-compatible storage, and any selected email service. Database ID defaults require the native `uuidv7()` function. Configure bucket CORS, version retention, database and object backups, and restore tests. [Storage](STORAGE.md) and [Email](EMAIL.md) describe their application contracts. Hosting choice does not select an email provider.
 
-Monitor API readiness, scheduler failures, outbox backlog, storage failures, and backup recovery. The operator owns resource sizing, updates, release coordination, and rollback procedures. Run `bun run check` and `bun run smoke:backend:docker` before a release. Verify the deployed API and static routing on the chosen host.
+Monitor API readiness, scheduler failures, outbox backlog, storage failures, and backup recovery. The operator owns resource sizing, updates, release coordination, and rollback procedures. Run `bun run check` before a release. Verify the deployed API and static routing on the chosen host.
+
+## Free cloud demo
+
+The demo uses Railway for the API, PostgreSQL, scheduler, and private catalog bucket. Cloudflare hosts the two static applications and the public gateway. See [the decision](../backend/adr/0007-cloud-demo.md). Keep all services on free allowances. Do not enable a paid plan.
+
+Authenticate Cloudflare locally with `npx wrangler@4.177.0 login`. Use the same pinned CLI version for deployment. Never commit its authorization files. Railway bucket variables use references to `CatalogPhotos`, so credentials stay in Railway.
+
+Build both applications with an empty `VITE_API_URL`, `VITE_WEBSITE_URL=https://manuscript-tea-demo.manuscript-tea-demo.workers.dev`, and `VITE_WEBAPP_URL=https://manuscript-tea-demo.manuscript-tea-demo.workers.dev/app`. Run `bun run check` from a clean release preparation, then commit and push before publishing. Record the resulting commit. Publish the independent static releases in this order:
+
+```powershell
+npx wrangler@4.177.0 deploy --config deploy/cloudflare/website.jsonc
+npx wrangler@4.177.0 deploy --config deploy/cloudflare/webapp.jsonc
+npx wrangler@4.177.0 deploy --config deploy/cloudflare/gateway.jsonc
+```
+
+The asset services have no public workers.dev routes. The gateway exposes the browser origin and forwards API traffic over HTTPS. Keep API and authentication responses uncached. The first public visit may need time to wake Railway services. Asset releases remain available when compute is stopped.
+
+Create PostgreSQL 18 with its persistent volume and no public TCP proxy. The database URL uses its `railway.internal` name on Railway's encrypted private network. The API and scheduler use `manuscript_runtime`, not the database owner. Supply production S3 configuration, secure cookies, the public origin allowlist, and new secrets. Use the existing backend Dockerfile, and pin both sources to the release commit. The scheduler command is `bun run start:scheduler`.
+
+For the first deployment only, run `bun scripts/initialize-demo.ts` as the scheduler service's command before starting either normal backend process. Supply `CONFIRM_DEMO_DATABASE_INIT=manuscript-tea-demo`, the `demo` environment, the owner connection in `DATABASE_BOOTSTRAP_URL`, a random 64-character hexadecimal `DATABASE_RUNTIME_PASSWORD`, and initial `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD`. Its ordinary `DATABASE_URL` must use that runtime login and the same database. The script creates the runtime login, uses the existing database deployment procedure, and imports the tracked catalog through the existing catalog service. Tea stock is 1000 grams per tea and event participation is $20. Existing matching records remain unchanged on retries.
+
+Remove bootstrap URL, confirmation, runtime password input, and administrator seed variables after success. Keep the runtime connection password in the normal connection configuration. Change the scheduler command before redeploying it. Only then start API and normal scheduler. Initialization does not import local users or requests. Telegram remains unconfigured until the owner selects a separate demo bot and chat. Requests are saved; their Telegram notifications remain pending.
+
+### Stop and start
+
+In Railway, open each compute service, then Deployments, then the active deployment menu. Use Remove for API and scheduler first, and PostgreSQL last. This stops compute. Do not use Delete Service, Delete Volume, or Delete Bucket. The database volume and photos remain. Storage still consumes the free allowance. The public static pages can remain visible, but sign-in and catalog requests need the backend.
+
+To resume, redeploy PostgreSQL first and wait for success. Then redeploy the API and scheduler from their recorded release configuration. Never rerun initialization as the normal scheduler command. Removed images have limited retention; a later redeploy can need a rebuild of the pinned source commit. Check readiness, catalog photos, client sign-in, and administrative sign-in after resuming.
+
+Trial credits expire. Select Free in Railway when the trial ends. Keep an export of useful data outside the demo. This setup has no uptime guarantee, automatic backup promise, or permanent retention promise after account expiry.

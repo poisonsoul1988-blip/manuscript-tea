@@ -19,6 +19,8 @@ website/e2e/.artifacts
 *.log
 
 .tools
+.wrangler
+**/.wrangler
 .aws
 .ssh
 .codex

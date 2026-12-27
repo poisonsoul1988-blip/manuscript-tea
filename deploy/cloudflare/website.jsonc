@@ -1,0 +1,11 @@
+{
+  "name": "manuscript-tea-public-demo",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../website/build/client",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

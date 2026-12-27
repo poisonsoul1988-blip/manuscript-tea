@@ -1,0 +1,11 @@
+{
+  "name": "manuscript-tea-workspace-demo",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../../webapp/build/client",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

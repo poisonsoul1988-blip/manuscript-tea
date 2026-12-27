@@ -1,0 +1,12 @@
+{
+  "name": "manuscript-tea-demo",
+  "main": "../../website/src/edge/gateway.ts",
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": false,
+  "services": [
+    { "binding": "PUBLIC_SITE", "service": "manuscript-tea-public-demo" },
+    { "binding": "PRIVATE_APP", "service": "manuscript-tea-workspace-demo" }
+  ],
+  "vars": { "API_ORIGIN": "https://api-demo-37402f5e.up.railway.app" }
+}
